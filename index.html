@@ -322,32 +322,15 @@ const buttonsZone = document.getElementById('buttonsZone');
 let fleeCount = 0;
 
 function getRandomPos() {
-  // Move within the visible viewport, not just the card
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const btnW = 120;
-  const btnH = 50;
-  const padding = 20;
+  const zone = buttonsZone.getBoundingClientRect();
+  const btnW = btnNon.offsetWidth || 100;
+  const btnH = btnNon.offsetHeight || 50;
 
-  // Get OUI button position to avoid it
-  const ouiRect = btnOui.getBoundingClientRect();
-  const cardRect = document.getElementById('card').getBoundingClientRect();
+  const maxX = zone.width - btnW - 10;
+  const maxY = 150; // never go lower than 150px from top of zone
 
-  let x, y, attempts = 0;
-  do {
-    // Stay within the card width but use more vertical space (middle area)
-    x = padding + Math.random() * (cardRect.width - btnW - padding * 2);
-    // Use the zone between 30% and 85% of card height
-    const minY = cardRect.height * 0.3;
-    const maxY = cardRect.height * 0.8;
-    y = minY + Math.random() * (maxY - minY);
-    attempts++;
-  } while (
-    // Avoid overlapping with OUI button
-    Math.abs((cardRect.left + x + btnW/2) - (ouiRect.left + ouiRect.width/2)) < ouiRect.width &&
-    Math.abs((cardRect.top + y + btnH/2) - (ouiRect.top + ouiRect.height/2)) < ouiRect.height + 20 &&
-    attempts < 15
-  );
+  const x = 5 + Math.random() * Math.max(maxX, 50);
+  const y = Math.random() * maxY;
 
   return { x, y };
 }
